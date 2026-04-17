@@ -1,4 +1,4 @@
-import { type Customer, type Invoice, type UpdateCustomerRequest, type User } from '@/types';
+import { type Customer, type Invoice, type SendInvoiceRequest, type UpdateCustomerRequest, type User } from '@/types';
 
 export interface Notification {
   id: string;
@@ -51,15 +51,18 @@ export interface AuthActions {
 
 export interface CustomerActions {
   loadCustomers: () => Promise<void>;
-  updateCustomer: (id: string, customer: UpdateCustomerRequest) => Promise<void>;
+  updateCustomer: (id: string, request: UpdateCustomerRequest) => Promise<void>;
   selectCustomer: (customer: Customer | null) => void;
   clearError: () => void;
 }
 
 export interface InvoiceActions {
   loadInvoices: () => Promise<void>;
-  importInvoice: (file: File, customerId?: string) => Promise<Invoice>;
-  downloadInvoice: (invoiceNumber: string) => Promise<void>;
+  importInvoice: (file: File) => Promise<Invoice>;
+  generatePdf: (id: string) => Promise<void>;
+  downloadXml: (id: string, folioFiscal: string) => Promise<void>;
+  downloadPdf: (id: string, folioFiscal: string) => Promise<void>;
+  sendInvoice: (id: string, request: SendInvoiceRequest) => Promise<void>;
   selectInvoice: (invoice: Invoice | null) => void;
   clearError: () => void;
 }
@@ -75,7 +78,7 @@ export interface UIActions {
 }
 
 // Combined store type
-export type AppStore = AuthState & AuthActions & 
-                      CustomerState & CustomerActions & 
-                      InvoiceState & InvoiceActions & 
+export type AppStore = AuthState & AuthActions &
+                      CustomerState & CustomerActions &
+                      InvoiceState & InvoiceActions &
                       UIState & UIActions;

@@ -1,4 +1,5 @@
 export * from './api-response';
+export * from './problem-details';
 export * from './auth0Config';
 export * from './customer';
 export * from './customer-address';
@@ -6,5 +7,6 @@ export * from './download-invoice-request';
 export * from './import-invoice-request';
 export * from './invoice';
 export * from './invoice-item';
+export * from './send-invoice-request';
 export * from './update-customer-request';
 export * from './user';

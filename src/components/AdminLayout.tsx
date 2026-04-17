@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom";
 import { Navigation } from "./layout/Navigation";
+import { NotificationToast } from "./ui/NotificationToast";
 import { useAppStore } from "@/store";
 
 const AdminLayout: React.FC = () => {
@@ -17,6 +18,7 @@ const AdminLayout: React.FC = () => {
           <Outlet />
         </div>
       </main>
+      <NotificationToast />
     </div>
   );
 };

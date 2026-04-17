@@ -1,15 +1,14 @@
-import type { Customer } from "./customer";
-import type { InvoiceItem } from "./invoice-item";
-
 export interface Invoice {
   id: string;
-  customerId: string;
-  invoiceNumber: string;
-  issueDate: string;
-  items: InvoiceItem[];
-  subtotal: number;
-  tax: number;
+  folioFiscal: string;
+  issuedAt: string;
+  stampedAt: string;
+  subTotal: number;
   total: number;
-  status: 'paid' | 'pending' | 'overdue';
-  customer?: Customer;
+  currency: string;
+  voucherType: string;
+  clientId: string;
+  clientName: string;
+  xmlStorageKey: string | null;
+  pdfStorageKey: string | null;
 }

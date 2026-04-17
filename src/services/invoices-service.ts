@@ -1,31 +1,58 @@
-import type { ApiResponse, ImportInvoiceRequest, Invoice } from "@/types";
+import type { Invoice, SendInvoiceRequest } from "@/types";
 import apiClient from "./api";
 
+/** Extract an array from whatever shape the server's paginated envelope has */
+function extractArray<T>(data: unknown): T[] {
+  if (Array.isArray(data)) return data as T[];
+  if (data && typeof data === 'object') {
+    const obj = data as Record<string, unknown>;
+    if (Array.isArray(obj['items'])) return obj['items'] as T[];
+    if (Array.isArray(obj['data'])) return obj['data'] as T[];
+    if (Array.isArray(obj['results'])) return obj['results'] as T[];
+  }
+  return [];
+}
+
 export const invoicesService = {
-  // Get all invoices
   getInvoices: async (): Promise<Invoice[]> => {
-    const response = await apiClient.get<ApiResponse<Invoice[]>>('/invoices');
-    return response.data.data;
+    const response = await apiClient.get('/invoices');
+    return extractArray<Invoice>(response.data);
   },
 
-  // Import invoice from XML
-  importInvoice: async (request: ImportInvoiceRequest): Promise<Invoice> => {
+  getInvoiceById: async (id: string): Promise<Invoice> => {
+    const response = await apiClient.get<Invoice>(`/invoices/${id}`);
+    return response.data;
+  },
+
+  importInvoice: async (file: File): Promise<Invoice> => {
     const formData = new FormData();
-    formData.append('file', request.file);
-
-    const response = await apiClient.post<ApiResponse<Invoice>>('/invoices/import', formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
+    formData.append('file', file);
+    const response = await apiClient.post<Invoice>('/invoices/import', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
     });
-    return response.data.data;
+    return response.data;
   },
 
-  // Download invoice as PDF
-  downloadInvoice: async (invoiceNumber: string): Promise<Blob> => {
-    const response = await apiClient.get(`/invoices/${invoiceNumber}/download`, {
+  generatePdf: async (id: string): Promise<Invoice> => {
+    const response = await apiClient.post<Invoice>(`/invoices/${id}/pdf`);
+    return response.data;
+  },
+
+  downloadXml: async (id: string): Promise<Blob> => {
+    const response = await apiClient.get(`/invoices/${id}/download/xml`, {
       responseType: 'blob',
     });
     return response.data;
+  },
+
+  downloadPdf: async (id: string): Promise<Blob> => {
+    const response = await apiClient.get(`/invoices/${id}/download/pdf`, {
+      responseType: 'blob',
+    });
+    return response.data;
+  },
+
+  sendInvoice: async (id: string, request: SendInvoiceRequest): Promise<void> => {
+    await apiClient.post(`/invoices/${id}/send`, request);
   },
 };

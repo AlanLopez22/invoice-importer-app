@@ -1,7 +1,6 @@
 import type { StateCreator } from "zustand";
 import type { CustomerActions, CustomerState } from "./types";
 import { customerService } from "@/services";
-import type { Customer } from "@/types";
 
 export const createCustomerSlice: StateCreator<
   CustomerState & CustomerActions,
@@ -18,34 +17,21 @@ export const createCustomerSlice: StateCreator<
   // Actions
   loadCustomers: async () => {
     set({ loading: true, error: null });
-    let customers: Customer[] = [];
     try {
-      customers = await customerService.getCustomers();
-    }
-    finally {
+      const customers = await customerService.getCustomers();
       set({ customers, loading: false });
+    } catch {
+      set({ customers: [], loading: false });
     }
   },
 
-  updateCustomer: async (id, customerData) => {
+  updateCustomer: async (id, request) => {
     set({ loading: true, error: null });
     try {
-      const updatedCustomer = await customerService.updateCustomer(
-        id,
-        customerData
-      );
-
-      if (!updatedCustomer) {
-        set({
-          error: "Failed to update customer",
-          loading: false,
-        });
-      }
+      await customerService.updateCustomer(id, request);
+      set({ loading: false });
     } catch (error) {
-      set({
-        error: "Failed to update customer",
-        loading: false,
-      });
+      set({ error: 'Failed to update customer', loading: false });
       throw error;
     }
   },

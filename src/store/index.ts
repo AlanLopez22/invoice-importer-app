@@ -1,50 +1,47 @@
+import { useShallow } from 'zustand/react/shallow';
 import { createAppStore } from './create-store';
 
 // Create and export the store instance
 export const useAppStore = createAppStore();
 
-// Selective state hooks for better performance
-export const useAuth = () => useAppStore((state) => ({
+// Selective state hooks — useShallow performs shallow equality so selectors
+// that return plain objects don't cause infinite re-renders in React 19 / Zustand v5.
+export const useAuth = () => useAppStore(useShallow((state) => ({
   user: state.user,
   isAuthenticated: state.isAuthenticated,
   setUser: state.setUser,
   logout: state.logout,
-}));
+})));
 
-// export const useCustomers = () => useAppStore((state) => ({
-//   customers: state.customers,
-//   selectedCustomer: state.selectedCustomer,
-//   customersLoading: state.loading,
-//   customersError: state.error,
-//   loadCustomers: state.loadCustomers,
-//   updateCustomer: state.updateCustomer,
-//   selectCustomer: state.selectCustomer,
-//   clearError: state.clearError,
-// }));
-
-export const useInvoices = () => useAppStore((state) => ({
+export const useInvoices = () => useAppStore(useShallow((state) => ({
   invoices: state.invoices,
   selectedInvoice: state.selectedInvoice,
   loading: state.loading,
   error: state.error,
   loadInvoices: state.loadInvoices,
   importInvoice: state.importInvoice,
-  downloadInvoice: state.downloadInvoice,
+  generatePdf: state.generatePdf,
+  downloadXml: state.downloadXml,
+  downloadPdf: state.downloadPdf,
+  sendInvoice: state.sendInvoice,
   selectInvoice: state.selectInvoice,
   clearError: state.clearError,
-}));
+})));
 
-export const useUI = () => useAppStore((state) => ({
+export const useUI = () => useAppStore(useShallow((state) => ({
   globalLoading: state.globalLoading,
   sidebarOpen: state.sidebarOpen,
   currentView: state.currentView,
   notifications: state.notifications,
+  theme: state.theme,
   setGlobalLoading: state.setGlobalLoading,
   toggleSidebar: state.toggleSidebar,
   setCurrentView: state.setCurrentView,
   addNotification: state.addNotification,
   removeNotification: state.removeNotification,
-}));
+  toggleTheme: state.toggleTheme,
+  setTheme: state.setTheme,
+})));
 
 // Export store types for components
 export type { AppStore } from './types';
