@@ -93,7 +93,7 @@ export const CustomerForm = ({ customer, onClose, onSuccess }: CustomerFormProps
               <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
                 {customer.name}
                 <span className="ml-2 font-mono text-xs bg-gray-100 dark:bg-gray-700 px-1.5 py-0.5 rounded">
-                  {customer.rfc}
+                  {customer.taxId}
                 </span>
               </p>
             </div>

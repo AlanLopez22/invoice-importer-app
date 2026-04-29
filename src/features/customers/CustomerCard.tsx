@@ -41,7 +41,7 @@ export const CustomerCard = ({ customer, onEdit, index }: CustomerCardProps) => 
               {customer.name}
             </h3>
             <span className="inline-block mt-0.5 font-mono text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-1.5 py-0.5 rounded">
-              {customer.rfc}
+              {customer.taxId}
             </span>
           </div>
         </div>

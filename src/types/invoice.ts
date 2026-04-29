@@ -9,6 +9,6 @@ export interface Invoice {
   voucherType: string;
   clientId: string;
   clientName: string;
-  xmlStorageKey: string | null;
-  pdfStorageKey: string | null;
+  clientEmail: string | null;
+  hasPdf: boolean;
 }

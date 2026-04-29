@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FileText, FileDown, FileX2, Mail, Loader2, RefreshCw } from 'lucide-react';
+import { FileText, FileX2, Mail, Loader2, RefreshCw } from 'lucide-react';
 import { format } from 'date-fns';
 import { useForm } from 'react-hook-form';
 import { TableSkeleton } from '@/components/ui/TableSkeleton';
@@ -33,9 +33,9 @@ const SendModal = ({ invoice, onClose, onSent }: SendModalProps) => {
     formState: { errors },
   } = useForm<SendFormData>({
     defaultValues: {
-      recipientEmail: '',
+      recipientEmail: invoice.clientEmail ?? '',
       attachXml: true,
-      attachPdf: !!invoice.pdfStorageKey,
+      attachPdf: invoice.hasPdf,
     },
   });
 
@@ -113,16 +113,16 @@ const SendModal = ({ invoice, onClose, onSent }: SendModalProps) => {
               <input type="checkbox" {...register('attachXml')} className="h-4 w-4 rounded text-blue-600" />
               <span className="text-sm text-gray-700 dark:text-gray-300">Attach XML (CFDI)</span>
             </label>
-            <label className={`flex items-center gap-3 ${!invoice.pdfStorageKey ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}>
+            <label className={`flex items-center gap-3 ${!invoice.hasPdf ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}>
               <input
                 type="checkbox"
                 {...register('attachPdf')}
-                disabled={!invoice.pdfStorageKey}
+                disabled={!invoice.hasPdf}
                 className="h-4 w-4 rounded text-blue-600 disabled:cursor-not-allowed"
               />
               <span className="text-sm text-gray-700 dark:text-gray-300">
                 Attach PDF
-                {!invoice.pdfStorageKey && (
+                {!invoice.hasPdf && (
                   <span className="ml-2 text-xs text-amber-600 dark:text-amber-400">(generate PDF first)</span>
                 )}
               </span>
@@ -300,10 +300,10 @@ const InvoicesPage = () => {
                       <div className="flex items-center gap-1">
                         {/* Generate / Regenerate PDF */}
                         <ActionButton
-                          title={invoice.pdfStorageKey ? 'Regenerate PDF' : 'Generate PDF'}
+                          title={invoice.hasPdf ? 'Regenerate PDF' : 'Generate PDF'}
                           loading={isActing(`pdf-${invoice.id}`)}
                           onClick={() => handleGeneratePdf(invoice)}
-                          icon={<FileDown className="h-3.5 w-3.5" />}
+                          icon={<FileText className="h-3.5 w-3.5" />}
                           colorClass="text-amber-600 hover:text-amber-700 hover:bg-amber-50 dark:hover:bg-amber-900/20"
                         />
 
@@ -318,20 +318,20 @@ const InvoicesPage = () => {
 
                         {/* Download PDF — only when PDF exists */}
                         <ActionButton
-                          title={invoice.pdfStorageKey ? 'Download PDF' : 'PDF not generated yet'}
+                          title={invoice.hasPdf ? 'Download PDF' : 'PDF not generated yet'}
                           loading={isActing(`dlpdf-${invoice.id}`)}
                           onClick={() => handleDownloadPdf(invoice)}
-                          disabled={!invoice.pdfStorageKey}
+                          disabled={!invoice.hasPdf}
                           icon={<span className="text-[10px] font-bold leading-none">PDF</span>}
                           colorClass="text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-900/20"
                         />
 
                         {/* Send Email */}
                         <ActionButton
-                          title={invoice.pdfStorageKey ? 'Send by Email' : 'Generate PDF before sending'}
+                          title={invoice.hasPdf ? 'Send by Email' : 'Generate PDF before sending'}
                           loading={false}
                           onClick={() => setSendTarget(invoice)}
-                          disabled={!invoice.pdfStorageKey}
+                          disabled={!invoice.hasPdf}
                           icon={<Mail className="h-3.5 w-3.5" />}
                           colorClass="text-blue-600 hover:text-blue-700 hover:bg-blue-50 dark:hover:bg-blue-900/20"
                         />

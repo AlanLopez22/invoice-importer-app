@@ -23,7 +23,7 @@ export const CustomersPage = () => {
       customers.filter(
         (c) =>
           c.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          c.rfc.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          c.taxId.toLowerCase().includes(searchTerm.toLowerCase()) ||
           (c.email ?? '').toLowerCase().includes(searchTerm.toLowerCase())
       ),
     [customers, searchTerm]

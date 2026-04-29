@@ -48,7 +48,7 @@ export const createInvoiceSlice: StateCreator<
       const updated = await invoicesService.generatePdf(id);
       set((state) => ({
         invoices: state.invoices.map((inv) =>
-          inv.id === id ? { ...inv, pdfStorageKey: updated.pdfStorageKey } : inv
+          inv.id === id ? { ...inv, hasPdf: updated.hasPdf } : inv
         ),
         loading: false,
       }));

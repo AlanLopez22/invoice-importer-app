@@ -56,7 +56,7 @@ export const Dashboard = () => {
   useEffect(() => {
     if (invoices.length > 0 || customers.length > 0) {
       const totalAmount = invoices.reduce((sum, inv) => sum + inv.total, 0);
-      const withoutPdf = invoices.filter((inv) => !inv.pdfStorageKey).length;
+      const withoutPdf = invoices.filter((inv) => !inv.hasPdf).length;
 
       setStats({
         totalCustomers: customers.length,

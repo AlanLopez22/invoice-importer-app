@@ -7,7 +7,7 @@ export const createCustomerSlice: StateCreator<
   [],
   [],
   CustomerState & CustomerActions
-> = (set) => ({
+> = (set, get) => ({
   // Initial state
   customers: [],
   selectedCustomer: null,
@@ -29,7 +29,12 @@ export const createCustomerSlice: StateCreator<
     set({ loading: true, error: null });
     try {
       await customerService.updateCustomer(id, request);
-      set({ loading: false });
+      const customers = await customerService.getCustomers();
+      const selectedCustomer = get().selectedCustomer;
+      const updatedSelected = selectedCustomer?.id === id
+        ? (customers.find(c => c.id === id) ?? null)
+        : selectedCustomer;
+      set({ customers, selectedCustomer: updatedSelected, loading: false });
     } catch (error) {
       set({ error: 'Failed to update customer', loading: false });
       throw error;

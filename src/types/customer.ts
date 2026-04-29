@@ -2,11 +2,12 @@ import type { CustomerAddress } from "./customer-address";
 
 export interface Customer {
   id: string;
-  rfc: string;
+  taxId: string;
   name: string;
-  email: string;
-  phone: string;
-  address: CustomerAddress;
-  createdAt: string;
-  updatedAt: string;
+  taxRegime: string;
+  postalCode: string;
+  email?: string;
+  phone?: string;
+  address?: CustomerAddress;
+  invoiceCount: number;
 }
