@@ -1,22 +1,35 @@
-import type { Invoice, SendInvoiceRequest } from "@/types";
+import type { Invoice, PagedResult, SendInvoiceRequest } from "@/types";
 import apiClient from "./api";
 
-/** Extract an array from whatever shape the server's paginated envelope has */
-function extractArray<T>(data: unknown): T[] {
-  if (Array.isArray(data)) return data as T[];
-  if (data && typeof data === 'object') {
-    const obj = data as Record<string, unknown>;
-    if (Array.isArray(obj['items'])) return obj['items'] as T[];
-    if (Array.isArray(obj['data'])) return obj['data'] as T[];
-    if (Array.isArray(obj['results'])) return obj['results'] as T[];
-  }
-  return [];
+export interface InvoiceFilters {
+  clientId?: string;
+  folioFiscal?: string;
+  cfdiVersion?: string;
+  voucherType?: string;
+  from?: string;
+  to?: string;
+}
+
+export interface InvoiceListParams extends InvoiceFilters {
+  page?: number;
+  pageSize?: number;
+  orderBy?: string;
 }
 
 export const invoicesService = {
-  getInvoices: async (): Promise<Invoice[]> => {
-    const response = await apiClient.get('/invoices');
-    return extractArray<Invoice>(response.data);
+  getInvoices: async (params?: InvoiceListParams): Promise<PagedResult<Invoice>> => {
+    const qp: Record<string, string> = {};
+    if (params?.clientId) qp['clientId'] = params.clientId;
+    if (params?.folioFiscal) qp['folioFiscal'] = params.folioFiscal;
+    if (params?.cfdiVersion) qp['cfdiVersion'] = params.cfdiVersion;
+    if (params?.voucherType) qp['voucherType'] = params.voucherType;
+    if (params?.from) qp['from'] = params.from;
+    if (params?.to) qp['to'] = params.to;
+    if (params?.page) qp['page'] = String(params.page);
+    if (params?.pageSize) qp['pageSize'] = String(params.pageSize);
+    if (params?.orderBy) qp['orderBy'] = params.orderBy;
+    const response = await apiClient.get<PagedResult<Invoice>>('/invoices', { params: qp });
+    return response.data;
   },
 
   getInvoiceById: async (id: string): Promise<Invoice> => {

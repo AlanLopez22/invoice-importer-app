@@ -1,4 +1,5 @@
 import { type Customer, type Invoice, type SendInvoiceRequest, type UpdateCustomerRequest, type User } from '@/types';
+import type { InvoiceFilters, InvoiceListParams } from '@/services/invoices-service';
 
 export interface Notification {
   id: string;
@@ -30,6 +31,11 @@ export interface CustomerState extends BaseState {
 export interface InvoiceState extends BaseState {
   invoices: Invoice[];
   selectedInvoice: Invoice | null;
+  totalCount: number;
+  page: number;
+  pageSize: number;
+  sortBy: string;
+  sortDesc: boolean;
 }
 
 // UI store state
@@ -57,7 +63,9 @@ export interface CustomerActions {
 }
 
 export interface InvoiceActions {
-  loadInvoices: () => Promise<void>;
+  loadInvoices: (params?: InvoiceListParams) => Promise<void>;
+  setPage: (page: number) => void;
+  setSort: (sortBy: string, sortDesc: boolean) => void;
   importInvoice: (file: File) => Promise<Invoice>;
   generatePdf: (id: string) => Promise<void>;
   downloadXml: (id: string, folioFiscal: string) => Promise<void>;
@@ -66,6 +74,8 @@ export interface InvoiceActions {
   selectInvoice: (invoice: Invoice | null) => void;
   clearError: () => void;
 }
+
+export type { InvoiceFilters, InvoiceListParams };
 
 export interface UIActions {
   setGlobalLoading: (loading: boolean) => void;

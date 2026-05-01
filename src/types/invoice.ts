@@ -12,3 +12,11 @@ export interface Invoice {
   clientEmail: string | null;
   hasPdf: boolean;
 }
+
+export interface PagedResult<T> {
+  items: T[];
+  totalCount: number;
+  page: number;
+  pageSize: number;
+}
+

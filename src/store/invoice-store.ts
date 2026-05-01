@@ -1,6 +1,7 @@
 import type { StateCreator } from "zustand";
 import type { InvoiceActions, InvoiceState } from "./types";
 import { invoicesService } from "@/services";
+import type { InvoiceListParams } from "@/services/invoices-service";
 import type { SendInvoiceRequest } from "@/types";
 
 export const createInvoiceSlice: StateCreator<
@@ -8,23 +9,54 @@ export const createInvoiceSlice: StateCreator<
   [],
   [],
   InvoiceState & InvoiceActions
-> = (set) => ({
+> = (set, get) => ({
   // Initial state
   invoices: [],
   selectedInvoice: null,
   loading: false,
   error: null,
+  totalCount: 0,
+  page: 1,
+  pageSize: 20,
+  sortBy: '',
+  sortDesc: false,
 
   // Actions
-  loadInvoices: async () => {
+  loadInvoices: async (params?: InvoiceListParams) => {
     set({ loading: true, error: null });
     try {
-      const invoices = await invoicesService.getInvoices();
-      set({ invoices, loading: false });
+      const result = await invoicesService.getInvoices(params);
+      set({
+        invoices: result.items,
+        totalCount: result.totalCount,
+        page: result.page,
+        pageSize: result.pageSize,
+        loading: false,
+      });
     } catch (error) {
       set({ error: 'Failed to load invoices', loading: false });
       throw error;
     }
+  },
+
+  setPage: (page: number) => {
+    const { loadInvoices, pageSize, sortBy, sortDesc } = get();
+    set({ page });
+    loadInvoices({
+      page,
+      pageSize,
+      orderBy: sortBy ? (sortDesc ? `-${sortBy}` : sortBy) : undefined,
+    });
+  },
+
+  setSort: (sortBy: string, sortDesc: boolean) => {
+    const { loadInvoices, pageSize } = get();
+    set({ sortBy, sortDesc, page: 1 });
+    loadInvoices({
+      page: 1,
+      pageSize,
+      orderBy: sortBy ? (sortDesc ? `-${sortBy}` : sortBy) : undefined,
+    });
   },
 
   importInvoice: async (file) => {
