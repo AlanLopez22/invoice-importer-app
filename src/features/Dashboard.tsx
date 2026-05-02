@@ -98,7 +98,7 @@ export const Dashboard = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[...Array(4)].map((_, i) => <CardSkeleton key={i} />)}
         </div>
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
+        <div className="bg-white dark:bg-[#242424] rounded-lg shadow-md p-6">
           <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded w-48 mb-6 animate-pulse" />
           <SkeletonLoader />
         </div>
@@ -127,7 +127,7 @@ export const Dashboard = () => {
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="bg-blue-600 text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-blue-700 transition-colors flex items-center gap-2"
+              className="bg-[#c41010] text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-[#a30d0d] transition-colors flex items-center gap-2"
             >
               <Upload className="h-4 w-4" />
               Import Invoice
@@ -154,9 +154,9 @@ export const Dashboard = () => {
         <StatCard
           label="Total Clients"
           value={stats.totalCustomers}
-          icon={<Users className="h-6 w-6 text-blue-600 dark:text-blue-400" />}
-          iconBg="bg-blue-100 dark:bg-blue-900/30"
-          borderColor="border-blue-500"
+          icon={<Users className="h-6 w-6 text-[#c41010] dark:text-[#e05555]" />}
+          iconBg="bg-[#c41010]/15 dark:bg-[#c41010]/20"
+          borderColor="border-[#c41010]"
           trend={{ label: "Active", color: "text-green-600 dark:text-green-400", Icon: ArrowUp }}
         />
         <StatCard
@@ -194,11 +194,11 @@ export const Dashboard = () => {
         {/* Recent Invoices */}
         <motion.div
           variants={itemVariants}
-          className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 lg:col-span-2"
+          className="bg-white dark:bg-[#242424] rounded-lg shadow-md p-6 lg:col-span-2"
         >
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Recent Invoices</h2>
-            <Link to="/invoices" className="text-blue-600 hover:text-blue-700 font-medium text-sm">
+            <Link to="/invoices" className="text-[#c41010] hover:text-[#a30d0d] font-medium text-sm">
               View all
             </Link>
           </div>
@@ -248,7 +248,7 @@ export const Dashboard = () => {
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors text-sm"
+                  className="bg-[#c41010] text-white px-4 py-2 rounded-lg font-semibold hover:bg-[#a30d0d] transition-colors text-sm"
                 >
                   Import Invoice
                 </motion.button>
@@ -258,14 +258,14 @@ export const Dashboard = () => {
         </motion.div>
 
         {/* Quick Actions */}
-        <motion.div variants={itemVariants} className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
+        <motion.div variants={itemVariants} className="bg-white dark:bg-[#242424] rounded-lg shadow-md p-6">
           <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">Quick Actions</h2>
           <div className="space-y-3">
             <QuickActionLink
               to="/invoices"
-              icon={<Upload className="h-6 w-6 text-blue-600 dark:text-blue-400" />}
-              iconBg="bg-blue-100 dark:bg-blue-900/30"
-              hoverBg="hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:border-blue-200 dark:hover:border-blue-800"
+              icon={<Upload className="h-6 w-6 text-[#c41010] dark:text-[#e05555]" />}
+              iconBg="bg-[#c41010]/15 dark:bg-[#c41010]/20"
+              hoverBg="hover:bg-[#c41010]/10 dark:hover:bg-[#c41010]/10 hover:border-[#c41010]/30 dark:hover:border-[#c41010]/50"
               title="Import Invoice"
               subtitle="Upload CFDI 4.0 XML files"
             />
@@ -298,7 +298,7 @@ interface StatCardProps {
 const StatCard = ({ label, value, icon, iconBg, borderColor, trend }: StatCardProps) => (
   <motion.div
     whileHover={{ scale: 1.03 }}
-    className={`bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md border-l-4 ${borderColor}`}
+    className={`bg-white dark:bg-[#242424] p-6 rounded-lg shadow-md border-l-4 ${borderColor}`}
   >
     <div className="flex items-center justify-between">
       <div>

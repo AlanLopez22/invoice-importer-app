@@ -60,7 +60,7 @@ export class RouteErrorBoundary extends Component<Props, State> {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={this.handleReset}
-                className="bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+                className="bg-[#c41010] text-white px-4 py-2 rounded-lg font-semibold hover:bg-[#a30d0d] transition-colors"
               >
                 Try Again
               </motion.button>

@@ -6,14 +6,14 @@ const icons = {
   success: <CheckCircle className="h-5 w-5 text-green-500" />,
   error: <AlertCircle className="h-5 w-5 text-red-500" />,
   warning: <AlertTriangle className="h-5 w-5 text-yellow-500" />,
-  info: <Info className="h-5 w-5 text-blue-500" />,
+  info: <Info className="h-5 w-5 text-[#c41010]" />,
 };
 
 const borders = {
   success: 'border-l-4 border-green-500',
   error: 'border-l-4 border-red-500',
   warning: 'border-l-4 border-yellow-500',
-  info: 'border-l-4 border-blue-500',
+  info: 'border-l-4 border-[#c41010]',
 };
 
 export const NotificationToast: React.FC = () => {
@@ -29,7 +29,7 @@ export const NotificationToast: React.FC = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className={`bg-white dark:bg-gray-800 rounded-lg shadow-lg p-4 flex items-start gap-3 ${borders[n.type]}`}
+            className={`bg-white dark:bg-[#242424] rounded-lg shadow-lg p-4 flex items-start gap-3 ${borders[n.type]}`}
           >
             <div className="shrink-0 mt-0.5">{icons[n.type]}</div>
             <div className="flex-1 min-w-0">

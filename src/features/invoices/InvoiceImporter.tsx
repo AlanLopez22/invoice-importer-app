@@ -16,7 +16,7 @@ interface FileEntry {
 
 const statusIcon = {
   pending: <FileText className="h-5 w-5 text-gray-400 dark:text-gray-500" />,
-  importing: <Loader2 className="h-5 w-5 text-blue-500 animate-spin" />,
+  importing: <Loader2 className="h-5 w-5 text-[#c41010] animate-spin" />,
   success: <CheckCircle className="h-5 w-5 text-green-500" />,
   duplicate: <AlertCircle className="h-5 w-5 text-yellow-500" />,
   error: <AlertCircle className="h-5 w-5 text-red-500" />,
@@ -32,7 +32,7 @@ const statusLabel: Record<FileStatus, string> = {
 
 const statusColor: Record<FileStatus, string> = {
   pending: '',
-  importing: 'text-blue-500',
+  importing: 'text-[#c41010]',
   success: 'text-green-600 dark:text-green-400',
   duplicate: 'text-yellow-600 dark:text-yellow-400',
   error: 'text-red-600 dark:text-red-400',
@@ -138,7 +138,7 @@ export const InvoiceImport = () => {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md"
+      className="bg-white dark:bg-[#242424] p-6 rounded-lg shadow-md"
     >
       <h2 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">
         Import Invoices from XML
@@ -153,8 +153,8 @@ export const InvoiceImport = () => {
           importing
             ? 'opacity-50 cursor-not-allowed border-gray-300 dark:border-gray-600'
             : isDragActive
-            ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 cursor-copy'
-            : 'border-gray-300 dark:border-gray-600 hover:border-blue-400 dark:hover:border-blue-500 cursor-pointer'
+            ? 'border-[#c41010] bg-[#c41010]/10 dark:bg-[#c41010]/10 cursor-copy'
+            : 'border-gray-300 dark:border-gray-600 hover:border-[#c41010] dark:hover:border-[#c41010] cursor-pointer'
         }`}
       >
         <input {...getInputProps()} />
@@ -224,7 +224,7 @@ export const InvoiceImport = () => {
           whileTap={{ scale: 0.98 }}
           onClick={handleImport}
           disabled={importing}
-          className="w-full mt-4 bg-blue-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+          className="w-full mt-4 bg-[#c41010] text-white py-3 px-4 rounded-lg font-semibold hover:bg-[#a30d0d] disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
         >
           {importing ? (
             <>

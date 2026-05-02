@@ -28,19 +28,19 @@ export const CustomerCard = ({ customer, onEdit, index }: CustomerCardProps) => 
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.1 }}
-      className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition-shadow p-6"
+      className="bg-white dark:bg-[#242424] rounded-lg shadow-md hover:shadow-lg transition-shadow p-6"
     >
       {/* Header */}
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-3">
-          <div className="bg-blue-100 dark:bg-blue-900/30 p-2 rounded-full shrink-0">
-            <User className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+          <div className="bg-[#c41010]/15 dark:bg-[#c41010]/20 p-2 rounded-full shrink-0">
+            <User className="h-6 w-6 text-[#c41010] dark:text-[#e05555]" />
           </div>
           <div>
             <h3 className="font-semibold text-gray-900 dark:text-white text-lg leading-tight">
               {customer.name}
             </h3>
-            <span className="inline-block mt-0.5 font-mono text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-1.5 py-0.5 rounded">
+            <span className="inline-block mt-0.5 font-mono text-xs bg-gray-100 dark:bg-[#c41010]/15 text-gray-600 dark:text-[#e05555] px-1.5 py-0.5 rounded">
               {customer.taxId}
             </span>
           </div>
@@ -50,7 +50,7 @@ export const CustomerCard = ({ customer, onEdit, index }: CustomerCardProps) => 
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => onEdit(customer)}
-          className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded-lg transition-colors"
+          className="p-2 text-gray-400 hover:text-[#c41010] hover:bg-[#c41010]/10 dark:hover:bg-[#c41010]/20 rounded-lg transition-colors"
           title="Edit contact info"
         >
           <Edit className="h-4 w-4" />

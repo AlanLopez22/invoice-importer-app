@@ -11,7 +11,7 @@ export const CustomersLoading = () => {
         <div className="w-32 h-10 bg-gray-200 dark:bg-gray-700 rounded-lg animate-pulse"></div>
       </div>
       
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
+      <div className="bg-white dark:bg-[#242424] rounded-lg shadow-md p-6">
         <div className="w-64 h-10 bg-gray-200 dark:bg-gray-700 rounded-lg mb-6 animate-pulse"></div>
         <div className="space-y-4">
           {[...Array(6)].map((_, index) => (

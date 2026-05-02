@@ -39,7 +39,7 @@ const FilterPanel = ({ filters, customers, onChange, onClear }: FilterPanelProps
           <select
             value={filters.clientId ?? ''}
             onChange={(e) => set({ clientId: e.target.value || undefined })}
-            className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#c41010] focus:border-[#c41010]"
           >
             <option value="">All customers</option>
             {customers.map((c) => (
@@ -56,7 +56,7 @@ const FilterPanel = ({ filters, customers, onChange, onClear }: FilterPanelProps
             value={filters.folioFiscal ?? ''}
             onChange={(e) => set({ folioFiscal: e.target.value || undefined })}
             placeholder="xxxxxxxx-xxxx-…"
-            className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 font-mono"
+            className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-[#c41010] focus:border-[#c41010] font-mono"
           />
         </div>
 
@@ -66,7 +66,7 @@ const FilterPanel = ({ filters, customers, onChange, onClear }: FilterPanelProps
           <select
             value={filters.voucherType ?? ''}
             onChange={(e) => set({ voucherType: e.target.value || undefined })}
-            className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#c41010] focus:border-[#c41010]"
           >
             <option value="">All types</option>
             {VOUCHER_TYPES.map((t) => (
@@ -81,7 +81,7 @@ const FilterPanel = ({ filters, customers, onChange, onClear }: FilterPanelProps
           <select
             value={filters.cfdiVersion ?? ''}
             onChange={(e) => set({ cfdiVersion: e.target.value || undefined })}
-            className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#c41010] focus:border-[#c41010]"
           >
             <option value="">All versions</option>
             {CFDI_VERSIONS.map((v) => (
@@ -97,7 +97,7 @@ const FilterPanel = ({ filters, customers, onChange, onClear }: FilterPanelProps
             type="date"
             value={filters.from ?? ''}
             onChange={(e) => set({ from: e.target.value || undefined })}
-            className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#c41010] focus:border-[#c41010]"
           />
         </div>
 
@@ -108,7 +108,7 @@ const FilterPanel = ({ filters, customers, onChange, onClear }: FilterPanelProps
             type="date"
             value={filters.to ?? ''}
             onChange={(e) => set({ to: e.target.value || undefined })}
-            className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#c41010] focus:border-[#c41010]"
           />
         </div>
       </div>
@@ -160,7 +160,7 @@ const SortHeader = ({ label, field, currentSortBy, currentSortDesc, onSort, clas
     >
       <span className="flex items-center gap-1">
         {label}
-        <span className={`transition-colors ${isActive ? 'text-blue-500' : 'text-gray-300 dark:text-gray-600 group-hover:text-gray-400 dark:group-hover:text-gray-500'}`}>
+        <span className={`transition-colors ${isActive ? 'text-[#c41010]' : 'text-gray-300 dark:text-gray-600 group-hover:text-gray-400 dark:group-hover:text-gray-500'}`}>
           {isActive
             ? (currentSortDesc ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronUp className="h-3.5 w-3.5" />)
             : <ChevronsUpDown className="h-3.5 w-3.5" />}
@@ -226,7 +226,7 @@ const Pagination = ({ page, pageSize, totalCount, onPageChange }: PaginationProp
                 onClick={() => onPageChange(p as number)}
                 className={`min-w-[2rem] h-8 px-2 rounded-md text-sm font-medium transition-colors ${
                   p === page
-                    ? 'bg-blue-600 text-white'
+                    ? 'bg-[#c41010] text-white'
                     : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
                 }`}
               >
@@ -313,7 +313,7 @@ const SendModal = ({ invoice, onClose, onSent }: SendModalProps) => {
         initial={{ opacity: 0, scale: 0.95, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 10 }}
-        className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-md"
+        className="bg-white dark:bg-[#242424] rounded-xl shadow-2xl w-full max-w-md"
       >
         <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
           <div>
@@ -338,7 +338,7 @@ const SendModal = ({ invoice, onClose, onSent }: SendModalProps) => {
                 required: 'Recipient email is required',
                 pattern: { value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i, message: 'Invalid email address' },
               })}
-              className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#c41010] focus:border-[#c41010]"
               placeholder="client@example.com"
             />
             {errors.recipientEmail && (
@@ -351,7 +351,7 @@ const SendModal = ({ invoice, onClose, onSent }: SendModalProps) => {
               Attachments
             </label>
             <label className="flex items-center gap-3 cursor-pointer">
-              <input type="checkbox" {...register('attachXml')} className="h-4 w-4 rounded text-blue-600" />
+              <input type="checkbox" {...register('attachXml')} className="h-4 w-4 rounded text-[#c41010]" />
               <span className="text-sm text-gray-700 dark:text-gray-300">Attach XML (CFDI)</span>
             </label>
             <label className={`flex items-center gap-3 ${!invoice.hasPdf ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}>
@@ -359,7 +359,7 @@ const SendModal = ({ invoice, onClose, onSent }: SendModalProps) => {
                 type="checkbox"
                 {...register('attachPdf')}
                 disabled={!invoice.hasPdf}
-                className="h-4 w-4 rounded text-blue-600 disabled:cursor-not-allowed"
+                className="h-4 w-4 rounded text-[#c41010] disabled:cursor-not-allowed"
               />
               <span className="text-sm text-gray-700 dark:text-gray-300">
                 Attach PDF
@@ -384,7 +384,7 @@ const SendModal = ({ invoice, onClose, onSent }: SendModalProps) => {
             <button
               type="submit"
               disabled={loading || (!attachXml && !attachPdf)}
-              className="flex-1 bg-blue-600 text-white px-4 py-2.5 rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="flex-1 bg-[#c41010] text-white px-4 py-2.5 rounded-lg font-semibold hover:bg-[#a30d0d] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Mail className="h-4 w-4" />}
               {loading ? 'Sending…' : 'Send Email'}
@@ -479,7 +479,7 @@ const InvoicesPage = () => {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        className="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden"
+        className="bg-white dark:bg-[#242424] rounded-lg shadow-md overflow-hidden"
       >
         {/* Header */}
         <div className="p-6 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
@@ -489,7 +489,7 @@ const InvoicesPage = () => {
               onClick={() => setShowFilters((v) => !v)}
               className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                 showFilters || activeFilterCount > 0
-                  ? 'bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300'
+                  ? 'bg-[#c41010]/10 text-[#a30d0d] dark:bg-[#c41010]/20 dark:text-[#e05555]'
                   : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
               }`}
               title="Toggle filters"
@@ -497,7 +497,7 @@ const InvoicesPage = () => {
               <SlidersHorizontal className="h-4 w-4" />
               Filters
               {activeFilterCount > 0 && (
-                <span className="flex items-center justify-center h-4 w-4 rounded-full bg-blue-600 text-white text-[10px] font-bold">
+                <span className="flex items-center justify-center h-4 w-4 rounded-full bg-[#c41010] text-white text-[10px] font-bold">
                   {activeFilterCount}
                 </span>
               )}
@@ -569,7 +569,7 @@ const InvoicesPage = () => {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                <tbody className="bg-white dark:bg-[#242424] divide-y divide-gray-200 dark:divide-gray-700">
                   {invoices.map((invoice, index) => (
                     <motion.tr
                       key={invoice.id}
@@ -610,7 +610,7 @@ const InvoicesPage = () => {
 
                       {/* Voucher Type */}
                       <td className="px-4 py-3 whitespace-nowrap">
-                        <span className="inline-flex px-2 py-0.5 text-xs font-medium rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">
+                        <span className="inline-flex px-2 py-0.5 text-xs font-medium rounded-full bg-[#c41010]/15 text-[#7a0a0a] dark:bg-[#c41010]/20 dark:text-[#e05555]">
                           {invoice.voucherType}
                         </span>
                       </td>
@@ -646,7 +646,7 @@ const InvoicesPage = () => {
                             onClick={() => setSendTarget(invoice)}
                             disabled={!invoice.hasPdf}
                             icon={<Mail className="h-3.5 w-3.5" />}
-                            colorClass="text-blue-600 hover:text-blue-700 hover:bg-blue-50 dark:hover:bg-blue-900/20"
+                            colorClass="text-[#c41010] hover:text-[#a30d0d] hover:bg-[#c41010]/10 dark:hover:bg-[#c41010]/10"
                           />
                         </div>
                       </td>

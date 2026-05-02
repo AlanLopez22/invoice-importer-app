@@ -84,7 +84,7 @@ export const CustomerForm = ({ customer, onClose, onSuccess }: CustomerFormProps
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-hidden flex flex-col"
+          className="bg-white dark:bg-[#242424] rounded-xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-hidden flex flex-col"
         >
           {/* Header */}
           <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700 shrink-0">
@@ -130,7 +130,7 @@ export const CustomerForm = ({ customer, onClose, onSuccess }: CustomerFormProps
                       required: 'Email is required',
                       pattern: { value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i, message: 'Invalid email' },
                     })}
-                    className="w-full pl-10 pr-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="w-full pl-10 pr-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#c41010] focus:border-[#c41010]"
                     placeholder="client@example.com"
                   />
                 </div>
@@ -146,7 +146,7 @@ export const CustomerForm = ({ customer, onClose, onSuccess }: CustomerFormProps
                   <input
                     type="tel"
                     {...register('phone', { required: 'Phone is required' })}
-                    className="w-full pl-10 pr-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="w-full pl-10 pr-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#c41010] focus:border-[#c41010]"
                     placeholder="+52 555 123 4567"
                   />
                 </div>
@@ -165,7 +165,7 @@ export const CustomerForm = ({ customer, onClose, onSuccess }: CustomerFormProps
                 <input
                   type="text"
                   {...register('address.street', { required: 'Street is required' })}
-                  className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#c41010]"
                   placeholder="Av. Reforma"
                 />
                 {errors.address?.street && <p className="text-red-600 text-xs mt-1">{errors.address.street.message}</p>}
@@ -179,7 +179,7 @@ export const CustomerForm = ({ customer, onClose, onSuccess }: CustomerFormProps
                   <input
                     type="text"
                     {...register('address.exteriorNumber', { required: 'Required' })}
-                    className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#c41010]"
                     placeholder="100"
                   />
                   {errors.address?.exteriorNumber && (
@@ -193,7 +193,7 @@ export const CustomerForm = ({ customer, onClose, onSuccess }: CustomerFormProps
                   <input
                     type="text"
                     {...register('address.interiorNumber')}
-                    className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#c41010]"
                     placeholder="5A"
                   />
                 </div>
@@ -206,7 +206,7 @@ export const CustomerForm = ({ customer, onClose, onSuccess }: CustomerFormProps
                 <input
                   type="text"
                   {...register('address.neighborhood', { required: 'Neighborhood is required' })}
-                  className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#c41010]"
                   placeholder="Centro"
                 />
                 {errors.address?.neighborhood && (
@@ -220,7 +220,7 @@ export const CustomerForm = ({ customer, onClose, onSuccess }: CustomerFormProps
                   <input
                     type="text"
                     {...register('address.city', { required: 'City is required' })}
-                    className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#c41010]"
                     placeholder="Ciudad de México"
                   />
                   {errors.address?.city && <p className="text-red-600 text-xs mt-1">{errors.address.city.message}</p>}
@@ -230,7 +230,7 @@ export const CustomerForm = ({ customer, onClose, onSuccess }: CustomerFormProps
                   <input
                     type="text"
                     {...register('address.state', { required: 'State is required' })}
-                    className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#c41010]"
                     placeholder="CDMX"
                   />
                   {errors.address?.state && <p className="text-red-600 text-xs mt-1">{errors.address.state.message}</p>}
@@ -242,7 +242,7 @@ export const CustomerForm = ({ customer, onClose, onSuccess }: CustomerFormProps
                 <input
                   type="text"
                   {...register('address.country', { required: 'Country is required' })}
-                  className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#c41010]"
                   placeholder="Mexico"
                 />
                 {errors.address?.country && (
@@ -264,7 +264,7 @@ export const CustomerForm = ({ customer, onClose, onSuccess }: CustomerFormProps
               <button
                 type="submit"
                 disabled={loading}
-                className="flex-1 bg-blue-600 text-white px-4 py-2.5 rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                className="flex-1 bg-[#c41010] text-white px-4 py-2.5 rounded-lg font-semibold hover:bg-[#a30d0d] transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {loading ? (
                   <>

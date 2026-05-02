@@ -86,7 +86,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={this.handleReset}
-                className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors flex items-center gap-2"
+                className="bg-[#c41010] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#a30d0d] transition-colors flex items-center gap-2"
               >
                 <RefreshCw className="h-4 w-4" />
                 Try Again

@@ -56,11 +56,11 @@ export const Navigation = () => {
       <motion.aside
         animate={{ width: sidebarOpen ? 256 : 72 }}
         transition={{ duration: 0.3, ease: 'easeInOut' }}
-        className="fixed left-0 top-0 h-full bg-linear-to-b from-slate-900 to-slate-800 shadow-2xl z-40 hidden lg:flex flex-col overflow-hidden"
+        className="fixed left-0 top-0 h-full bg-[#f8f8f8] dark:bg-linear-to-b dark:from-[#141414] dark:to-[#0a0a0a] border-r border-gray-200 dark:border-transparent shadow-sm dark:shadow-2xl z-40 hidden lg:flex flex-col overflow-hidden"
       >
         {/* Logo */}
-        <div className="flex items-center gap-3 px-4 py-5 border-b border-slate-700/50">
-          <div className="bg-blue-500 p-2 rounded-xl shrink-0 shadow-lg shadow-blue-500/20">
+        <div className="flex items-center gap-3 px-4 py-5 border-b border-gray-200 dark:border-slate-700/50">
+          <div className="bg-[#c41010] p-2 rounded-xl shrink-0 shadow-lg shadow-[#c41010]/20">
             <FileText className="h-6 w-6 text-white" />
           </div>
           <AnimatePresence>
@@ -72,8 +72,8 @@ export const Navigation = () => {
                 transition={{ duration: 0.2 }}
                 className="overflow-hidden whitespace-nowrap"
               >
-                <h1 className="text-lg font-bold text-white">InvoiceApp</h1>
-                <p className="text-xs text-slate-400">Management System</p>
+                <h1 className="text-lg font-bold text-gray-900 dark:text-white">InvoiceApp</h1>
+                <p className="text-xs text-gray-400 dark:text-slate-400">Management System</p>
               </motion.div>
             )}
           </AnimatePresence>
@@ -92,19 +92,19 @@ export const Navigation = () => {
                   whileTap={{ scale: 0.97 }}
                   className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 group relative ${
                     isActive
-                      ? 'bg-blue-500/15 text-blue-400'
-                      : 'text-slate-400 hover:bg-slate-700/50 hover:text-slate-200'
+                      ? 'bg-[#c41010]/15 text-[#c41010]'
+                      : 'text-gray-500 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-white/5 hover:text-gray-800 dark:hover:text-slate-200'
                   }`}
                   title={!sidebarOpen ? item.label : undefined}
                 >
                   {isActive && (
                     <motion.div
                       layoutId="activeIndicator"
-                      className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-blue-400 rounded-r-full"
+                      className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-[#c41010] rounded-r-full"
                       transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                     />
                   )}
-                  <Icon className={`h-5 w-5 shrink-0 ${isActive ? 'text-blue-400' : ''}`} />
+                  <Icon className={`h-5 w-5 shrink-0 ${isActive ? 'text-[#c41010]' : 'text-gray-500 dark:text-slate-400'}`} />
                   <AnimatePresence>
                     {sidebarOpen && (
                       <motion.span
@@ -125,10 +125,10 @@ export const Navigation = () => {
         </nav>
 
         {/* User Section */}
-        <div className="border-t border-slate-700/50 px-3 py-4 space-y-2">
+        <div className="border-t border-gray-200 dark:border-slate-700/50 px-3 py-4 space-y-2">
           <div className={`flex items-center gap-3 px-3 py-2 rounded-xl ${sidebarOpen ? '' : 'justify-center'}`}>
-            <div className="bg-slate-700 p-2 rounded-full shrink-0">
-              <User className="h-4 w-4 text-slate-300" />
+            <div className="bg-gray-200 dark:bg-slate-700 p-2 rounded-full shrink-0">
+              <User className="h-4 w-4 text-gray-600 dark:text-slate-300" />
             </div>
             <AnimatePresence>
               {sidebarOpen && (
@@ -139,10 +139,10 @@ export const Navigation = () => {
                   transition={{ duration: 0.15 }}
                   className="flex-1 min-w-0 overflow-hidden"
                 >
-                  <p className="text-sm font-medium text-slate-200 truncate">
+                  <p className="text-sm font-medium text-gray-800 dark:text-slate-200 truncate">
                     {user?.name}
                   </p>
-                  <p className="text-xs text-slate-500 truncate">
+                  <p className="text-xs text-gray-400 dark:text-slate-500 truncate">
                     {user?.email}
                   </p>
                 </motion.div>
@@ -154,7 +154,7 @@ export const Navigation = () => {
             whileHover={{ x: 2 }}
             whileTap={{ scale: 0.97 }}
             onClick={handleLogout}
-            className={`flex items-center gap-3 w-full px-3 py-2.5 text-slate-400 hover:bg-red-500/10 hover:text-red-400 rounded-xl transition-all duration-200 ${sidebarOpen ? '' : 'justify-center'}`}
+            className={`flex items-center gap-3 w-full px-3 py-2.5 text-gray-500 dark:text-slate-400 hover:bg-red-500/10 hover:text-red-500 dark:hover:text-red-400 rounded-xl transition-all duration-200 ${sidebarOpen ? '' : 'justify-center'}`}
             title={!sidebarOpen ? 'Logout' : undefined}
           >
             <LogOut className="h-5 w-5 shrink-0" />
@@ -180,12 +180,12 @@ export const Navigation = () => {
         </div>
 
         {/* Collapse Toggle */}
-        <div className="border-t border-slate-700/50 px-3 py-3">
+        <div className="border-t border-gray-200 dark:border-slate-700/50 px-3 py-3">
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={toggleSidebar}
-            className={`flex items-center gap-2 w-full px-3 py-2 text-slate-500 hover:bg-slate-700/50 hover:text-slate-300 rounded-xl transition-all duration-200 ${sidebarOpen ? '' : 'justify-center'}`}
+            className={`flex items-center gap-2 w-full px-3 py-2 text-gray-400 dark:text-slate-500 hover:bg-gray-100 dark:hover:bg-slate-700/50 hover:text-gray-600 dark:hover:text-slate-300 rounded-xl transition-all duration-200 ${sidebarOpen ? '' : 'justify-center'}`}
             title={sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'}
           >
             {sidebarOpen ? (
@@ -211,7 +211,7 @@ export const Navigation = () => {
       <motion.header
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        className="fixed top-0 left-0 right-0 bg-slate-900 shadow-lg lg:hidden z-30"
+        className="fixed top-0 left-0 right-0 bg-[#141414] shadow-lg lg:hidden z-30"
       >
         <div className="flex items-center justify-between px-4 py-3">
           <div className="flex items-center gap-3">
@@ -223,7 +223,7 @@ export const Navigation = () => {
             </button>
             
             <div className="flex items-center gap-2">
-              <div className="bg-blue-500 p-1.5 rounded-lg">
+              <div className="bg-[#c41010] p-1.5 rounded-lg">
                 <FileText className="h-5 w-5 text-white" />
               </div>
               <h1 className="text-lg font-bold text-white">InvoiceApp</h1>
@@ -258,24 +258,24 @@ export const Navigation = () => {
               animate={{ x: 0 }}
               exit={{ x: -300 }}
               transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-              className="fixed left-0 top-0 h-full w-72 bg-linear-to-b from-slate-900 to-slate-800 shadow-2xl z-50 lg:hidden"
+              className="fixed left-0 top-0 h-full w-72 bg-[#f8f8f8] dark:bg-linear-to-b dark:from-[#141414] dark:to-[#0a0a0a] border-r border-gray-200 dark:border-transparent shadow-sm dark:shadow-2xl z-50 lg:hidden"
             >
               <div className="flex flex-col h-full">
-                <div className="flex items-center justify-between px-5 py-5 border-b border-slate-700/50">
+                <div className="flex items-center justify-between px-5 py-5 border-b border-gray-200 dark:border-slate-700/50">
                   <div className="flex items-center gap-3">
-                    <div className="bg-blue-500 p-2 rounded-xl shadow-lg shadow-blue-500/20">
+                    <div className="bg-[#c41010] p-2 rounded-xl shadow-lg shadow-[#c41010]/20">
                       <FileText className="h-6 w-6 text-white" />
                     </div>
                     <div>
-                      <h1 className="text-xl font-bold text-white">InvoiceApp</h1>
-                      <p className="text-xs text-slate-400">Management System</p>
+                      <h1 className="text-xl font-bold text-gray-900 dark:text-white">InvoiceApp</h1>
+                      <p className="text-xs text-gray-400 dark:text-slate-400">Management System</p>
                     </div>
                   </div>
                   <button
                     onClick={toggleMobileMenu}
-                    className="p-2 hover:bg-slate-800 rounded-lg transition-colors"
+                    className="p-2 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
                   >
-                    <X className="h-5 w-5 text-slate-400" />
+                    <X className="h-5 w-5 text-gray-400 dark:text-slate-400" />
                   </button>
                 </div>
 
@@ -295,14 +295,14 @@ export const Navigation = () => {
                           whileTap={{ scale: 0.97 }}
                           className={`flex items-center gap-3 px-3 py-3 rounded-xl transition-all duration-200 relative ${
                             isActive
-                              ? 'bg-blue-500/15 text-blue-400'
-                              : 'text-slate-400 hover:bg-slate-700/50 hover:text-slate-200'
+                              ? 'bg-[#c41010]/15 text-[#c41010]'
+                              : 'text-gray-500 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-white/5 hover:text-gray-800 dark:hover:text-slate-200'
                           }`}
                         >
                           {isActive && (
-                            <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-blue-400 rounded-r-full" />
+                            <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-[#c41010] rounded-r-full" />
                           )}
-                          <Icon className={`h-5 w-5 ${isActive ? 'text-blue-400' : ''}`} />
+                          <Icon className={`h-5 w-5 ${isActive ? 'text-[#c41010]' : ''}`} />
                           <span className="font-medium text-sm">{item.label}</span>
                         </motion.div>
                       </Link>
@@ -310,21 +310,21 @@ export const Navigation = () => {
                   })}
                 </nav>
 
-                <div className="px-3 py-4 border-t border-slate-700/50">
+                <div className="px-3 py-4 border-t border-gray-200 dark:border-slate-700/50">
                   <div className="flex items-center gap-3 px-3 py-2 mb-2">
-                    <div className="bg-slate-700 p-2 rounded-full">
-                      <User className="h-4 w-4 text-slate-300" />
+                    <div className="bg-gray-200 dark:bg-slate-700 p-2 rounded-full">
+                      <User className="h-4 w-4 text-gray-600 dark:text-slate-300" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-slate-200 truncate">{user?.name}</p>
-                      <p className="text-xs text-slate-500 truncate">{user?.email}</p>
+                      <p className="text-sm font-medium text-gray-800 dark:text-slate-200 truncate">{user?.name}</p>
+                      <p className="text-xs text-gray-400 dark:text-slate-500 truncate">{user?.email}</p>
                     </div>
                   </div>
                   <ThemeToggle />
                   <motion.button
                     whileTap={{ scale: 0.97 }}
                     onClick={handleLogout}
-                    className="flex items-center gap-3 w-full px-3 py-2.5 text-slate-400 hover:bg-red-500/10 hover:text-red-400 rounded-xl transition-all duration-200"
+                    className="flex items-center gap-3 w-full px-3 py-2.5 text-gray-500 dark:text-slate-400 hover:bg-red-500/10 hover:text-red-500 dark:hover:text-red-400 rounded-xl transition-all duration-200"
                   >
                     <LogOut className="h-5 w-5" />
                     <span className="font-medium text-sm">Logout</span>

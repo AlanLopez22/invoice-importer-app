@@ -42,7 +42,7 @@ export const RouterErrorPage = () => {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="max-w-md w-full bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 text-center"
+        className="max-w-md w-full bg-white dark:bg-[#242424] rounded-xl shadow-lg p-8 text-center"
       >
         <motion.div
           initial={{ scale: 0 }}
@@ -87,7 +87,7 @@ export const RouterErrorPage = () => {
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="bg-blue-600 text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-blue-700 transition-colors flex items-center gap-2"
+              className="bg-[#c41010] text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-[#a30d0d] transition-colors flex items-center gap-2"
             >
               <Home className="h-4 w-4" />
               Dashboard
@@ -143,7 +143,7 @@ export const InlineRouteError = () => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => { navigate(0); }}
-            className="bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors flex items-center gap-2 text-sm"
+            className="bg-[#c41010] text-white px-4 py-2 rounded-lg font-semibold hover:bg-[#a30d0d] transition-colors flex items-center gap-2 text-sm"
           >
             <RefreshCw className="h-4 w-4" />
             Retry
