@@ -49,18 +49,29 @@ export const CustomerForm = ({ customer, onClose, onSuccess }: CustomerFormProps
   }, [customer, setValue]);
 
   const onSubmit = async (data: ContactFormData) => {
+    const hasAddress = [
+      data.address.street,
+      data.address.exteriorNumber,
+      data.address.neighborhood,
+      data.address.city,
+      data.address.state,
+      data.address.country,
+    ].some(v => v.trim().length > 0);
+
     const request: UpdateCustomerRequest = {
-      email: data.email,
-      phone: data.phone,
-      address: {
-        street: data.address.street,
-        exteriorNumber: data.address.exteriorNumber,
-        interiorNumber: data.address.interiorNumber || undefined,
-        neighborhood: data.address.neighborhood,
-        city: data.address.city,
-        state: data.address.state,
-        country: data.address.country,
-      },
+      email: data.email.trim(),
+      phone: data.phone.trim() || undefined,
+      address: hasAddress
+        ? {
+            street: data.address.street,
+            exteriorNumber: data.address.exteriorNumber,
+            interiorNumber: data.address.interiorNumber || undefined,
+            neighborhood: data.address.neighborhood,
+            city: data.address.city,
+            state: data.address.state,
+            country: data.address.country || 'Mexico',
+          }
+        : null,
     };
     try {
       await updateCustomer(customer.id, request);
@@ -139,18 +150,17 @@ export const CustomerForm = ({ customer, onClose, onSuccess }: CustomerFormProps
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Phone *
+                  Phone
                 </label>
                 <div className="relative">
                   <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
                   <input
                     type="tel"
-                    {...register('phone', { required: 'Phone is required' })}
+                    {...register('phone')}
                     className="w-full pl-10 pr-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#c41010] focus:border-[#c41010]"
                     placeholder="+52 555 123 4567"
                   />
                 </div>
-                {errors.phone && <p className="text-red-600 text-xs mt-1">{errors.phone.message}</p>}
               </div>
             </div>
 
@@ -161,30 +171,26 @@ export const CustomerForm = ({ customer, onClose, onSuccess }: CustomerFormProps
               </h3>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Street *</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Street</label>
                 <input
                   type="text"
-                  {...register('address.street', { required: 'Street is required' })}
+                  {...register('address.street')}
                   className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#c41010]"
                   placeholder="Av. Reforma"
                 />
-                {errors.address?.street && <p className="text-red-600 text-xs mt-1">{errors.address.street.message}</p>}
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                    Ext. Number *
+                    Ext. Number
                   </label>
                   <input
                     type="text"
-                    {...register('address.exteriorNumber', { required: 'Required' })}
+                    {...register('address.exteriorNumber')}
                     className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#c41010]"
                     placeholder="100"
                   />
-                  {errors.address?.exteriorNumber && (
-                    <p className="text-red-600 text-xs mt-1">{errors.address.exteriorNumber.message}</p>
-                  )}
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
@@ -201,53 +207,45 @@ export const CustomerForm = ({ customer, onClose, onSuccess }: CustomerFormProps
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Neighborhood *
+                  Neighborhood
                 </label>
                 <input
                   type="text"
-                  {...register('address.neighborhood', { required: 'Neighborhood is required' })}
+                  {...register('address.neighborhood')}
                   className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#c41010]"
                   placeholder="Centro"
                 />
-                {errors.address?.neighborhood && (
-                  <p className="text-red-600 text-xs mt-1">{errors.address.neighborhood.message}</p>
-                )}
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">City *</label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">City</label>
                   <input
                     type="text"
-                    {...register('address.city', { required: 'City is required' })}
+                    {...register('address.city')}
                     className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#c41010]"
                     placeholder="Ciudad de México"
                   />
-                  {errors.address?.city && <p className="text-red-600 text-xs mt-1">{errors.address.city.message}</p>}
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">State *</label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">State</label>
                   <input
                     type="text"
-                    {...register('address.state', { required: 'State is required' })}
+                    {...register('address.state')}
                     className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#c41010]"
                     placeholder="CDMX"
                   />
-                  {errors.address?.state && <p className="text-red-600 text-xs mt-1">{errors.address.state.message}</p>}
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Country *</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Country</label>
                 <input
                   type="text"
-                  {...register('address.country', { required: 'Country is required' })}
+                  {...register('address.country')}
                   className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#c41010]"
                   placeholder="Mexico"
                 />
-                {errors.address?.country && (
-                  <p className="text-red-600 text-xs mt-1">{errors.address.country.message}</p>
-                )}
               </div>
             </div>
 
